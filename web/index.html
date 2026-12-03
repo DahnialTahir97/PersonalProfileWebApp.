@@ -13,10 +13,7 @@
 <body>
     <div class="site-wrap">
         <header class="topbar">
-            <a class="brand" href="index.html" aria-label="MySpace home">
-                <span class="brand-symbol">m.</span>
-                <span>my<span class="brand-light">space</span></span>
-            </a>
+            <a class="brand" href="index.html" aria-label="MySpace home"><span class="brand-symbol">m.</span><span>my<span class="brand-light">space</span></span></a>
             <div class="topbar-note"><span class="live-dot"></span> STUDENT PROFILE CREATOR</div>
         </header>
         <main class="main-layout">
@@ -36,7 +33,7 @@
                 <div class="form-panel-header"><div><div class="section-label">LET'S GET STARTED</div><h2 id="form-title">Create your profile</h2><p class="form-subtitle">Fill in the details below to introduce yourself.</p></div><div class="header-icon" aria-hidden="true">☺</div></div>
                 <div class="progress-wrap"><div class="progress-copy"><span>YOUR PROFILE</span><span>STEP 1 OF 1</span></div><div class="progress-track"><span></span></div></div>
                 <div class="profile-actions"><a class="view-profiles-link" href="profiles">View saved profiles →</a></div>
-                <form action="submit-profile" method="post">
+                <form action="submit-profile" method="post" enctype="multipart/form-data">
                     <div class="form-section-title"><span class="section-number">01</span><span>Basic information</span></div>
                     <div class="field"><label for="name">Full name <span class="required">*</span></label><div class="input-wrap"><span class="input-icon" aria-hidden="true">♙</span><input type="text" id="name" name="name" placeholder="Enter your full name" autocomplete="name" maxlength="100" required></div></div>
                     <div class="field-grid">
@@ -44,6 +41,7 @@
                         <div class="field"><label for="program">Programme <span class="required">*</span></label><div class="input-wrap"><span class="input-icon" aria-hidden="true">▤</span><input type="text" id="program" name="program" placeholder="Your programme" maxlength="100" required></div></div>
                     </div>
                     <div class="field"><label for="email">Email address <span class="required">*</span></label><div class="input-wrap"><span class="input-icon" aria-hidden="true">✉</span><input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" maxlength="120" required></div></div>
+                    <div class="field photo-upload-field"><label for="photo">Profile photo <span class="optional">Optional · JPG, PNG or WebP · Max 2 MB</span></label><input class="photo-input" type="file" id="photo" name="photo" accept="image/jpeg,image/png,image/webp"><div class="helper-text">Choose a clear photo to display on your profile.</div></div>
                     <div class="form-divider"></div>
                     <div class="form-section-title"><span class="section-number">02</span><span>A little about you</span></div>
                     <fieldset class="field hobbies-field"><legend>What do you enjoy? <span class="optional">Select all that apply</span></legend><div class="hobby-grid">
@@ -65,8 +63,12 @@
     <script>
         const introduction = document.getElementById('introduction');
         const charCount = document.getElementById('char-count');
-        introduction.addEventListener('input', function () {
-            charCount.textContent = this.value.length;
+        introduction.addEventListener('input', function () { charCount.textContent = this.value.length; });
+        document.getElementById('photo').addEventListener('change', function () {
+            if (this.files.length && this.files[0].size > 2 * 1024 * 1024) {
+                alert('Please choose an image that is 2 MB or smaller.');
+                this.value = '';
+            }
         });
     </script>
 </body>
