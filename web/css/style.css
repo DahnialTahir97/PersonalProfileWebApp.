@@ -14,3 +14,10 @@
 .delete-button{padding:8px 12px;border:0;border-radius:7px;color:#a33b34;background:#fff0ee;font-weight:700;cursor:pointer}
 .delete-button:hover{background:#fbded9}
 @media(max-width:700px){.profiles-table{min-width:760px}}
+
+.photo-upload-field{padding:14px;border:1px dashed #b9d8cb;border-radius:11px;background:#f8fcf9}
+.photo-upload-field>label{margin-bottom:10px}
+.photo-input{display:block;width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--muted);font:12px Arial}
+.photo-input::file-selector-button{margin-right:12px;padding:8px 12px;border:0;border-radius:7px;color:var(--teal);background:var(--mint);font-weight:700;cursor:pointer}
+.profile-photo-large{display:block;width:150px;height:150px;object-fit:cover;margin:25px auto;border:5px solid var(--mint);border-radius:50%;box-shadow:0 8px 24px #202b3520}
+.profile-photo-thumb{display:block;width:54px;height:54px;object-fit:cover;border-radius:12px;border:2px solid var(--mint)}
