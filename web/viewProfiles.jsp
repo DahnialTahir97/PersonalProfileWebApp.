@@ -1,0 +1,12 @@
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ page import="java.util.List,com.personalprofile.bean.ProfileBean" %>
+<%!
+private String esc(String s){if(s==null)return "";return s.replace("&","&amp;").replace("<","&lt;").replace(">","&gt;").replace("\"","&quot;").replace("'","&#x27;");}
+%><%List<ProfileBean> profiles=(List<ProfileBean>)request.getAttribute("profiles");String keyword=(String)request.getAttribute("keyword");if(keyword==null)keyword="";%>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Student Profiles | MySpace</title><link rel="stylesheet" href="css/style.css"></head>
+<body><div class="site-wrap result-container"><header class="header"><a class="logo" href="index.html">my<span>space.</span></a><a href="index.html">+ Add profile</a></header><main class="result-main"><section class="profile-result" style="text-align:left">
+<div class="result-status">PROFILE MANAGEMENT</div><h1>Student profiles</h1><p class="result-program">Search by student name or student ID.</p>
+<form action="profiles" method="get" class="search-form"><input type="search" name="q" value="<%=esc(keyword)%>" placeholder="Search name or student ID" aria-label="Search profiles"><button class="submit-button" type="submit">Search</button><a class="back-button" href="profiles">Clear</a></form>
+<p><strong><%=profiles==null?0:profiles.size()%></strong> profile(s) found</p><div class="table-wrap"><table class="profiles-table"><thead><tr><th>Name</th><th>Student ID</th><th>Programme</th><th>Email</th><th>Hobbies</th><th>Action</th></tr></thead><tbody>
+<%if(profiles!=null&&!profiles.isEmpty()){for(ProfileBean p:profiles){%><tr><td><strong><%=esc(p.getName())%></strong><small><%=esc(p.getIntroduction())%></small></td><td><%=esc(p.getStudentId())%></td><td><%=esc(p.getProgram())%></td><td><%=esc(p.getEmail())%></td><td><%=esc(p.getHobbies())%></td><td><form action="delete-profile" method="post" onsubmit="return confirm('Delete this profile?');"><input type="hidden" name="id" value="<%=p.getId()%>"><button class="delete-button" type="submit">Delete</button></form></td></tr><%}}else{%><tr><td colspan="6">No profiles found. Add a profile using the form.</td></tr><%}%>
+</tbody></table></div><a class="back-button" href="index.html">← Back to profile form</a></section></main></div></body></html>
