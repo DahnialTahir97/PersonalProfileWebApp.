@@ -11,6 +11,8 @@ public class ProfileBean implements Serializable {
     private String email;
     private String hobbies;
     private String introduction;
+    private byte[] photoData;
+    private String photoContentType;
     private Timestamp createdAt;
 
     public ProfileBean() { }
@@ -29,6 +31,10 @@ public class ProfileBean implements Serializable {
     public void setHobbies(String hobbies) { this.hobbies = hobbies; }
     public String getIntroduction() { return introduction; }
     public void setIntroduction(String introduction) { this.introduction = introduction; }
+    public byte[] getPhotoData() { return photoData; }
+    public void setPhotoData(byte[] photoData) { this.photoData = photoData; }
+    public String getPhotoContentType() { return photoContentType; }
+    public void setPhotoContentType(String photoContentType) { this.photoContentType = photoContentType; }
     public Timestamp getCreatedAt() { return createdAt; }
     public void setCreatedAt(Timestamp createdAt) { this.createdAt = createdAt; }
 }
