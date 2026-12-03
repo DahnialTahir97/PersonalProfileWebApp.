@@ -6,15 +6,14 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
 
 public class ProfileDAO {
 
     public ProfileBean insert(ProfileBean profile) throws SQLException {
-        String sql = "INSERT INTO profiles (name, student_id, program, email, hobbies, introduction) "
-                + "VALUES (?, ?, ?, ?, ?, ?) RETURNING id, created_at";
+        String sql = "INSERT INTO profiles (name, student_id, program, email, hobbies, introduction, photo_data, photo_content_type) "
+                + "VALUES (?, ?, ?, ?, ?, ?, ?, ?) RETURNING id, created_at";
         try (Connection connection = DBUtil.getConnection();
              PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setString(1, profile.getName());
@@ -23,6 +22,13 @@ public class ProfileDAO {
             statement.setString(4, profile.getEmail());
             statement.setString(5, profile.getHobbies());
             statement.setString(6, profile.getIntroduction());
+            if (profile.getPhotoData() == null) {
+                statement.setNull(7, java.sql.Types.BINARY);
+                statement.setNull(8, java.sql.Types.VARCHAR);
+            } else {
+                statement.setBytes(7, profile.getPhotoData());
+                statement.setString(8, profile.getPhotoContentType());
+            }
             try (ResultSet result = statement.executeQuery()) {
                 if (result.next()) {
                     profile.setId(result.getLong("id"));
@@ -63,6 +69,23 @@ public class ProfileDAO {
             }
         }
         return profiles;
+    }
+
+    public ProfileBean findPhoto(long id) throws SQLException {
+        String sql = "SELECT photo_data, photo_content_type FROM profiles WHERE id = ?";
+        try (Connection connection = DBUtil.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setLong(1, id);
+            try (ResultSet result = statement.executeQuery()) {
+                if (result.next()) {
+                    ProfileBean profile = new ProfileBean();
+                    profile.setPhotoData(result.getBytes("photo_data"));
+                    profile.setPhotoContentType(result.getString("photo_content_type"));
+                    return profile;
+                }
+            }
+        }
+        return null;
     }
 
     public boolean delete(long id) throws SQLException {
