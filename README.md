@@ -25,6 +25,8 @@ A Java web application for creating and managing student profiles using Java Ser
 
 This project uses **Neon Serverless PostgreSQL** as its hosted database.
 
+- **Provider:** [Neon Console](https://console.neon.tech/)
+- **Project Dashboard:** [Open MySpace database project](https://console.neon.tech/app/projects/nameless-cell-35439008)
 - **Database:** `student_profiles`
 - **Neon branch:** `myspace-profileDB`
 - **Table:** `profiles`
