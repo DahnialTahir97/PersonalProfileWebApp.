@@ -95,9 +95,9 @@ Profile photos are stored in PostgreSQL as binary data (`BYTEA`). Supported imag
 
 The application reads its database connection from environment variables. **Do not commit database passwords, connection strings or other secrets to this repository.**
 
-## Run locally with NetBeans
+## Run locally with NetBeans 8.2 and GlassFish 4.1.1
 
-The original NetBeans Ant project structure is retained for the assignment's local development environment.
+A dedicated Ant build file is provided for the original NetBeans/GlassFish workflow. Follow the complete [NetBeans + GlassFish setup guide](NETBEANS_GLASSFISH_SETUP.md). The Ant build creates `dist/PersonalProfileWebApp.war` and downloads the PostgreSQL JDBC driver into `web/WEB-INF/lib` on the first build if it is not already present.
 
 1. Open the project in NetBeans 8.2.
 2. Ensure GlassFish 4.1.1 is configured.
