@@ -17,9 +17,22 @@ A Java web application for creating and managing student profiles using Java Ser
 
 - Java 8
 - Java Servlet 3.1 and JSP
-- PostgreSQL and JDBC
+- PostgreSQL (Neon) and JDBC
 - NetBeans 8.2 / GlassFish 4.1.1 (local development)
 - Maven, Docker and Render (hosted deployment)
+
+## Database — Neon
+
+This project uses **Neon Serverless PostgreSQL** as its hosted database.
+
+- **Database:** `student_profiles`
+- **Neon branch:** `myspace-profileDB`
+- **Table:** `profiles`
+- **Connection:** The application reads the PostgreSQL connection string from the `DATABASE_URL` environment variable.
+
+The database schema is available in [database/schema.sql](database/schema.sql). Run the schema in the Neon `student_profiles` database when setting up a fresh database.
+
+For security, the actual Neon connection string and password are not included in this repository. Configure `DATABASE_URL` in the deployment environment instead.
 
 ## Assignment requirements
 
@@ -37,18 +50,17 @@ A Java web application for creating and managing student profiles using Java Ser
 
 1. Open the project in NetBeans 8.2.
 2. Register and start GlassFish 4.1.1.
-3. Configure the PostgreSQL JDBC driver and database connection.
-4. Follow the [NetBeans and GlassFish setup guide](NETBEANS_GLASSFISH_SETUP.md).
-5. Clean and Build, then Run the project.
-
-The application uses a PostgreSQL database named `student_profiles`. Run [`database/schema.sql`](database/schema.sql) in the target database before using the application.
+3. Configure the PostgreSQL JDBC driver.
+4. Set `DATABASE_URL` to the Neon PostgreSQL connection string.
+5. Follow the [NetBeans and GlassFish setup guide](NETBEANS_GLASSFISH_SETUP.md).
+6. Clean and Build, then Run the project.
 
 ## Online deployment
 
 - **Application:** https://myspace-profile-management.onrender.com/
 - **Preview:** https://myspace-personal-profile-preview.vercel.app/
 
-The Java Servlet/JSP application runs on Render. Vercel hosts a preview landing page.
+The Java Servlet/JSP application runs on Render and connects to Neon PostgreSQL. Vercel hosts a preview landing page.
 
 ## Important files
 
