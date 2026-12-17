@@ -51,6 +51,9 @@
         <echo>WAR created: ${war.file}</echo>
     </target>
 
+    <target name="dist" depends="war"/>
+    <target name="default" depends="war"/>
+
     <target name="deploy" depends="war">
         <fail unless="glassfish.asadmin" message="Set -Dglassfish.asadmin to the full path of GlassFish asadmin.bat."/>
         <exec executable="${glassfish.asadmin}" failonerror="true">
@@ -59,4 +62,6 @@
             <arg value="${war.file}"/>
         </exec>
     </target>
+
+    <target name="run" depends="deploy"/>
 </project>
