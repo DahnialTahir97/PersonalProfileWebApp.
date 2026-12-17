@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="PersonalProfileWebApp" default="war" basedir=".">
+    <!-- NetBeans 8.2 / GlassFish 4.1.1 compatible Ant build.
+         Run: ant clean war
+         The PostgreSQL JDBC driver is downloaded into WEB-INF/lib if absent. -->
+    <property file="nbproject/project.properties"/>
+    <property file="nbproject/private/private.properties"/>
+    <property name="src.dir" value="src/java"/>
+    <property name="web.dir" value="web"/>
+    <property name="build.dir" value="build"/>
+    <property name="classes.dir" value="${build.dir}/web/WEB-INF/classes"/>
+    <property name="staging.dir" value="${build.dir}/web"/>
+    <property name="dist.dir" value="dist"/>
+    <property name="war.file" value="${dist.dir}/PersonalProfileWebApp.war"/>
+    <property name="postgres.version" value="42.7.4"/>
+    <property name="postgres.jar" value="${web.dir}/WEB-INF/lib/postgresql-${postgres.version}.jar"/>
+
+    <target name="prepare-driver">
+        <mkdir dir="${web.dir}/WEB-INF/lib"/>
+        <get src="https://repo.maven.apache.org/maven2/org/postgresql/postgresql/${postgres.version}/postgresql-${postgres.version}.jar"
+             dest="${postgres.jar}" skipexisting="true" usetimestamp="true"/>
+    </target>
+
+    <target name="clean">
+        <delete dir="${build.dir}"/>
+        <delete dir="${dist.dir}"/>
+    </target>
+
+    <target name="compile" depends="prepare-driver">
+        <mkdir dir="${classes.dir}"/>
+        <javac srcdir="${src.dir}" destdir="${classes.dir}"
+               source="1.8" target="1.8" encoding="UTF-8"
+               includeantruntime="false" debug="true">
+            <classpath>
+                <pathelement path="${j2ee.platform.classpath}"/>
+                <fileset dir="${web.dir}/WEB-INF/lib" includes="*.jar"/>
+            </classpath>
+        </javac>
+    </target>
+
+    <target name="war" depends="compile">
+        <mkdir dir="${staging.dir}"/>
+        <mkdir dir="${dist.dir}"/>
+        <copy todir="${staging.dir}">
+            <fileset dir="${web.dir}"/>
+        </copy>
+        <copy todir="${staging.dir}/WEB-INF/classes">
+            <fileset dir="${classes.dir}"/>
+        </copy>
+        <jar destfile="${war.file}" basedir="${staging.dir}"/>
+        <echo>WAR created: ${war.file}</echo>
+    </target>
+
+    <target name="deploy" depends="war">
+        <fail unless="glassfish.asadmin" message="Set -Dglassfish.asadmin to the full path of GlassFish asadmin.bat."/>
+        <exec executable="${glassfish.asadmin}" failonerror="true">
+            <arg value="deploy"/>
+            <arg value="--force=true"/>
+            <arg value="${war.file}"/>
+        </exec>
+    </target>
+</project>
