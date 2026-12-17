@@ -27,6 +27,7 @@ This project uses **Neon Serverless PostgreSQL** as its hosted database.
 
 - **Provider:** [Neon Console](https://console.neon.tech/)
 - **Project Dashboard:** [Open MySpace database project](https://console.neon.tech/app/projects/nameless-cell-35439008)
+- **Neon Link:** https://console.neon.tech/app/projects/nameless-cell-35439008/branches/br-hidden-sea-bb2yy6g9/tables?database=student_profiles&schema=public&tab=data&table=profiles
 - **Database:** `student_profiles`
 - **Neon branch:** `myspace-profileDB`
 - **Table:** `profiles`
