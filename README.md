@@ -75,3 +75,12 @@ The Java Servlet/JSP application runs on Render and connects to Neon PostgreSQL.
 - [Database schema](database/schema.sql)
 
 **Security:** Never commit database passwords, connection strings or API keys to GitHub.
+
+
+## Management Dashboards
+
+- **Neon Database Dashboard:** [Open Neon Console](https://console.neon.tech/app/projects/nameless-cell-35439008)
+- **Vercel Dashboard:** [Open Vercel Dashboard](https://vercel.com/dashboard)
+- **Render Dashboard:** [Open Render Dashboard](https://dashboard.render.com/)
+
+These dashboard links may require signing in to the relevant account.
